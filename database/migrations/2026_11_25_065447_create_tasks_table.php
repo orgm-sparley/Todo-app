@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
+
             $table->string('description')->nullable();
             $table->timestamps();
         });
@@ -23,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tasks', function (Blueprint $table) {
-            $table->dropColumn(['completed_at']);
-        });
+        Schema::dropIfExists('tasks');
     }
 };

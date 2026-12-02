@@ -11,7 +11,7 @@ class TasksController extends Controller
     public function index()
     {
         // Retrieve all tasks from the database
-        $tasks = Task::orderBy('completed_at')
+        $tasks = Task::orderBy('completed_at', 'asc')
         ->orderBy('id', 'desc')
         ->get();
         
@@ -24,45 +24,82 @@ class TasksController extends Controller
         ;
     }
 
-/////////////////////////////////////////////////////////////////////
-    public function create()
+////////////////// CREATE AND SAVE ///////////////////////////////////////////////////
+
+   public function create()
     {
-        return view('tasks.create');
+
+    return view('tasks.create');
+
     }
 
-////////////////////////////////////////////////////////////////////
     public function store(Request $request)
     {
-        $request->validate([
+    $validated = $request->validate([
+        'description' => 'required|string|max:255',
+    ]);
+
+    Task::create($validated);
+
+    return redirect('/')->with('success', 'Task created successfully.');
+    }
+
+////////////////////////// READ ID //////////////////////////////////////////
+
+    public function detail($id)
+    {
+        $task = Task::findOrFail($id);
+        return view('tasks.detail', compact('task'));
+    }
+
+
+////////////////////// UPDATE /////////////////////////////////////////////
+
+    public function edit($id)
+    {
+        $task = Task::findOrFail($id);
+        return view('tasks.edit', compact('task'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $task = Task::findOrFail($id);
+
+        $validated = $request->validate([
             'description' => 'required|string|max:255',
         ]);
 
-        Task::create([
-            'description' => $request->input('description'),
-        ]);
+        $task->update($validated);
 
-        return redirect('/')->with('success', 'Task created successfully.');
+        return redirect()->route('tasks.detail', ['id' => $task->id])->with('success', 'Task updated successfully.');
+    }
+  
+
+/////////////////////////// DELETE //////////////////////////////////////////
+
+    public function delete($id)
+    {
+        $task = Task::findOrFail($id);
+        $task->delete();
+
+        return redirect('/')->with('success', 'Task deleted successfully.');
     }
 
-///////////////////////////////////////////////////////////////////
-    public function update(Request $request, $id)
-    {
-        $task = Task::where('id', $id)->first();
 
+    ////////////////////////// COMPLETE TASK ////////////////////////////////////////
+
+    public function complete($id)
+    {
+        $task = Task::findOrFail($id);
         $task->completed_at = now();
         $task->save();
 
-        return redirect('/');
+        return redirect('/tasks/completed')->with('success', 'Task marked as completed.');
     }
 
-////////////////////////////////////////////////////////////////////
-    public function delete($id)
-    {
-        $task = Task::where('id', $id)->first();
-        $task->delete();
+  
+    ////////////////////////// UPDATE STATUS ////////////////////////////////////////
 
-        return redirect('/');
-    }
 
-/////////////////////////////////////////////////////////////////////    
 }
+

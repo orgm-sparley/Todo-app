@@ -6,29 +6,21 @@
    
 
     @foreach($tasks as $task)
-        <div class="card @if($task->isCompleted()) border-success @endif" style="margin-bottom: 10px;">
+    
+        <div class="card  border-success " style="margin-bottom: 10px;">
             <div class="card-body">
-                <p class="card-text">{{ $task->description }}</p>
-
-                <form action="/tasks/{{ $task->id }}" method="POST">
-                    @csrf
-                    @method('PATCH')
-                    @if(!$task->isCompleted())
-                        <div class="d-flex justify-content-center">
-                            <button type="submit" class="btn btn-light">Complete</button>
-                        </div>
-                    
-                </form>
+                @if($task->completed_at)
+                    <span class="badge bg-success">Completed</span>
                 @else
-                <form action="/tasks/{{ $task->id }}" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    
-                    <div class="d-flex justify-content-center">
-                        <button type="submit" class="btn btn-danger">Delete</button>
-                    </div>
-                    @endif
-                </form>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                @endif
+                <p class="card-text"><a href="/tasks/{{ $task->id }}">{{ $task->description }}</a></p>
+
+               <form action="/tasks/{{ $task->id }}" method="POST" style="display: inline;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
 
             </div>
            

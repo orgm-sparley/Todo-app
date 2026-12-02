@@ -2,12 +2,29 @@
 
 use App\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
-
+////READ////
 Route::get('/', [TasksController::class, 'index'])->name('tasks.index');
 Route::get('/tasks', [TasksController::class, 'index']);
+
+////CREATE////  
 Route::get('/tasks/create', [TasksController::class, 'create'])->name('tasks.create');
 Route::post('/tasks', [TasksController::class, 'store'])->name('tasks.store');
 
-Route::patch('/tasks/{id}', [TasksController::class, 'update'])->name('tasks.update');
+///READ ID///
+Route::get('/tasks/{id}', [TasksController::class, 'detail'])->name('tasks.detail');
 
+
+
+
+/// UPDATE////
+Route::get('/tasks/{id}/edit', [TasksController::class, 'edit'])->name('tasks.edit');
+Route::put('/tasks/{id}', [TasksController::class, 'update'])->name('tasks.update');
+
+
+/// DELETE////
 Route::delete('/tasks/{id}', [TasksController::class, 'delete'])->name('tasks.delete');
+
+/// COMPLETE TASK ////
+Route::patch('/tasks/{id}/complete', [TasksController::class, 'complete'])->name('tasks.complete');
+
+
