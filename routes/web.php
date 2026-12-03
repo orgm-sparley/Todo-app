@@ -28,3 +28,5 @@ Route::delete('/tasks/{id}', [TasksController::class, 'delete'])->name('tasks.de
 Route::patch('/tasks/{id}/complete', [TasksController::class, 'complete'])->name('tasks.complete');
 
 
+/// SET DUE DATE ////
+Route::patch('/tasks/{id}/due-date', [TasksController::class, 'setDueDate'])->name('tasks.setDueDate');

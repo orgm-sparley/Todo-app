@@ -1,16 +1,63 @@
 @extends('layouts.app')
 
 @section('content')
-    <h1>Task Details</h1>
-    <p>{{ $task->description }}</p>
+    <div class="mb-3">
+        <a href="/tasks" class="btn btn-link ps-0">&larr; Back to Tasks</a>
+    </div>
 
-    <a href="/tasks/{{ $task->id }}/edit" class="btn btn-primary">Edit</a>
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                @if($task->completed_at)
+                    <span class="badge bg-success">Completed</span>
+                @else
+                    <span class="badge bg-warning text-dark">Pending</span>
+                @endif
 
-    <form method="POST" action="{{ route('tasks.complete', $task->id) }}" class="d-inline">
-    @csrf
-    @method('PATCH')
-    <button type="submit" class="btn btn-success">
-        {{ is_null($task->completed_at) ? 'Mark Completed' : 'Completed' }}
-    </button>
-</form>
+                <span class="badge bg-light text-dark border">
+                    Due: {{ $task->due_date ? $task->due_date->format('Y-m-d') : 'No due date' }}
+                </span>
+            </div>
+
+            <h1 class="h3 mb-3">{{ $task->description }}</h1>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/tasks/{{ $task->id }}/edit" class="btn btn-primary">Edit</a>
+
+                <form method="POST" action="{{ route('tasks.complete', $task->id) }}" class="m-0">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn btn-success">
+                        {{ $task->completed_at ? 'Completed' : 'Mark Completed' }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h6 mb-3">Update Due Date</h2>
+
+            <form method="POST" action="{{ route('tasks.setDueDate', $task->id) }}" class="row g-2 align-items-center">
+                @csrf
+                @method('PATCH')
+
+                <div class="col-auto">
+                    <label for="due_date" class="visually-hidden">Due Date</label>
+                    <input
+                        id="due_date"
+                        type="date"
+                        name="due_date"
+                        value="{{ old('due_date', $task->due_date?->format('Y-m-d')) }}"
+                        class="form-control"
+                    >
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-outline-primary">Save Due Date</button>
+                </div>
+            </form>
+        </div>
+    </div>
 @endsection

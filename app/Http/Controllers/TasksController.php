@@ -12,7 +12,7 @@ class TasksController extends Controller
     {
         // Retrieve all tasks from the database
         $tasks = Task::orderBy('completed_at', 'asc')
-        ->orderBy('id', 'desc')
+        ->orderBy('due_date', 'asc')
         ->get();
         
         //Display the tasks in the view
@@ -37,6 +37,7 @@ class TasksController extends Controller
     {
     $validated = $request->validate([
         'description' => 'required|string|max:255',
+        'due_date' => 'nullable|date',
     ]);
 
     Task::create($validated);
@@ -94,12 +95,25 @@ class TasksController extends Controller
         $task->completed_at = now();
         $task->save();
 
-        return redirect('/tasks/completed')->with('success', 'Task marked as completed.');
+        return redirect('/tasks')->with('success', 'Task marked as completed.');
     }
 
   
-    ////////////////////////// UPDATE STATUS ////////////////////////////////////////
+    ////////////////////////// DUE DATE ////////////////////////////////////////
 
+    public function setDueDate(Request $request, $id)
+    {
+        $task = Task::findOrFail($id);
+
+        $validated = $request->validate([
+            'due_date' => 'nullable|date',
+        ]);
+
+        $task->due_date = $validated['due_date'];
+        $task->save();
+
+        return redirect()->route('tasks.detail', ['id' => $task->id])->with('success', 'Due date updated successfully.');
+    }
 
 }
 

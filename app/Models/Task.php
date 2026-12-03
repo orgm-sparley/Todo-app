@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-// use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Task extends Model
 {
-    // use SoftDeletes;
+    use SoftDeletes;
 
 
     public $table = 'tasks';
@@ -15,7 +15,16 @@ class Task extends Model
     protected $fillable = [
         'description',
         'completed_at',
+        'due_date',
         ];
+
+    protected function casts(): array
+    {
+        return [
+            'completed_at' => 'datetime',
+            'due_date' => 'date',
+        ];
+    }
 
     
 }
