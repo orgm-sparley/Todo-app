@@ -11,8 +11,10 @@ class TasksController extends Controller
     public function index()
     {
         // Retrieve all tasks from the database
-        $tasks = Task::orderBy('completed_at', 'asc')
+        $tasks = Task::orderByRaw('completed_at IS NOT NULL ASC')
+        ->orderByRaw("FIELD(priority, 'high', 'medium', 'low')")
         ->orderBy('due_date', 'asc')
+        ->orderBy('id', 'desc')
         ->get();
         
         //Display the tasks in the view
@@ -38,6 +40,7 @@ class TasksController extends Controller
     $validated = $request->validate([
         'description' => 'required|string|max:255',
         'due_date' => 'nullable|date',
+        'priority' => 'nullable|string|in:low,medium,high',
     ]);
 
     Task::create($validated);
@@ -68,6 +71,8 @@ class TasksController extends Controller
 
         $validated = $request->validate([
             'description' => 'required|string|max:255',
+            'due_date' => 'nullable|date',
+            'priority' => 'nullable|string|in:low,medium,high',
         ]);
 
         $task->update($validated);
@@ -115,5 +120,15 @@ class TasksController extends Controller
         return redirect()->route('tasks.detail', ['id' => $task->id])->with('success', 'Due date updated successfully.');
     }
 
-}
 
+
+//////////////////////////// COMPLETED TASKS ////////////////////////////////////////
+
+    public function completed()
+    {
+        $completedTasks = Task::whereNotNull('completed_at')->get();
+        return view('tasks.completed', compact('completedTasks'));
+    }
+
+
+}       

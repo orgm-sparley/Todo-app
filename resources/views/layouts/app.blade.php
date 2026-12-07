@@ -19,6 +19,9 @@
         <a class="nav-link" href="/tasks">| All Tasks </a>
       </li>
       <li class="nav-item">
+        <a class="nav-link" href="/tasks/completed">| Completed Tasks</a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link" href="/tasks/create"> | New Task</a>
       </li>
       

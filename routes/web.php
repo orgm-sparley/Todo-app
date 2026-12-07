@@ -10,6 +10,9 @@ Route::get('/tasks', [TasksController::class, 'index']);
 Route::get('/tasks/create', [TasksController::class, 'create'])->name('tasks.create');
 Route::post('/tasks', [TasksController::class, 'store'])->name('tasks.store');
 
+/// COMPLETED TASKS ////
+Route::get('/tasks/completed', [TasksController::class, 'completed'])->name('tasks.completed');
+
 ///READ ID///
 Route::get('/tasks/{id}', [TasksController::class, 'detail'])->name('tasks.detail');
 
@@ -30,3 +33,4 @@ Route::patch('/tasks/{id}/complete', [TasksController::class, 'complete'])->name
 
 /// SET DUE DATE ////
 Route::patch('/tasks/{id}/due-date', [TasksController::class, 'setDueDate'])->name('tasks.setDueDate');
+

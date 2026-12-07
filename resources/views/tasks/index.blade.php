@@ -12,13 +12,31 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
             <div class="d-flex flex-wrap align-items-center gap-2">
                 @if($task->completed_at)
-                    <span class="badge bg-success">Completed</span>   
-                @else
-                    <span class="badge bg-warning text-dark">Pending</span>
-                     <span class="badge bg-light text-dark border">
-                    Due: {{ $task->due_date ? $task->due_date->format('Y-m-d') : 'No due date' }}
-                </span>
-                @endif
+    <span class="badge bg-success">Completed</span>
+@else
+    @if($task->due_date && $task->due_date->isBefore(today()))
+        <span class="badge bg-danger text-white">Overdue</span>
+    @else
+        <span class="badge bg-warning text-dark">Pending</span>
+    @endif
+
+    <span class="badge bg-light text-dark border">
+        Due: {{ $task->due_date ? $task->due_date->format('Y-m-d') : 'No due date' }}
+    </span>
+
+    @php
+        $priority = $task->priority ?? 'medium';
+        $priorityBadge = match ($priority) {
+            'high' => 'bg-danger text-white',
+            'medium' => 'bg-warning text-dark',
+            default => 'bg-info text-dark',
+        };
+    @endphp
+
+    <span class="badge {{ $priorityBadge }}">
+        Priority: {{ ucfirst($priority) }}
+    </span>
+@endif
 
                
             </div>

@@ -16,6 +16,7 @@ class Task extends Model
         'description',
         'completed_at',
         'due_date',
+        'priority',
         ];
 
     protected function casts(): array

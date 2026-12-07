@@ -2,21 +2,32 @@
 
 @section('content')
     <div class="mb-3">
-        <a href="/tasks" class="btn btn-link ps-0">&larr; Back to Tasks</a>
+        @if($task->completed_at)
+        <a href="/tasks/completed" class="btn btn-link ps-0">&larr; Back to Completed Tasks</a>
+        @else
+        <a href="/tasks" class="btn btn-link ps-0">&larr; Back to Task List</a>
+        @endif
     </div>
 
     <div class="card mb-4">
         <div class="card-body">
             <div class="d-flex align-items-center gap-2 mb-2">
                 @if($task->completed_at)
-                    <span class="badge bg-success">Completed</span>
+                    <span class="badge bg-success">Completed {{ $task->completed_at ? $task->completed_at->format('Y-m-d') : 'N/A' }}</span>
                 @else
                     <span class="badge bg-warning text-dark">Pending</span>
                 @endif
 
+                
+                @if(!$task->completed_at)
+                  
                 <span class="badge bg-light text-dark border">
                     Due: {{ $task->due_date ? $task->due_date->format('Y-m-d') : 'No due date' }}
                 </span>
+                  <span class="badge bg-{{ $task->priority === 'high' ? 'danger' : ($task->priority === 'medium' ? 'warning' : 'info') }} text-dark border">
+                    Priority: {{ ucfirst($task->priority) }}
+                </span>
+                @endif
             </div>
 
             <h1 class="h3 mb-3">{{ $task->description }}</h1>

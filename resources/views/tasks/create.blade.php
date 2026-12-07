@@ -39,6 +39,15 @@
             class="form-control"
         >
     </div>
+    
+    <div class="mb-3">
+    <label for="priority" class="form-label">Priority</label>
+    <select id="priority" name="priority" class="form-select">
+        <option value="low" {{ old('priority') === 'low' ? 'selected' : '' }}>Low</option>
+        <option value="medium" {{ old('priority', 'medium') === 'medium' ? 'selected' : '' }}>Medium</option>
+        <option value="high" {{ old('priority') === 'high' ? 'selected' : '' }}>High</option>
+    </select>
+</div>
 
     <button type="submit" class="btn btn-primary">Create Task</button>
 </form>
