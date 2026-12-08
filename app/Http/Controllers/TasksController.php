@@ -11,7 +11,8 @@ class TasksController extends Controller
     public function index()
     {
         // Retrieve all tasks from the database
-        $tasks = Task::orderByRaw('completed_at IS NOT NULL ASC')
+        $tasks = Task::where('user_id', auth()->id())
+        ->orderByRaw('completed_at IS NOT NULL ASC')
         ->orderByRaw("FIELD(priority, 'high', 'medium', 'low')")
         ->orderBy('due_date', 'asc')
         ->orderBy('id', 'desc')
@@ -43,7 +44,12 @@ class TasksController extends Controller
         'priority' => 'nullable|string|in:low,medium,high',
     ]);
 
-    Task::create($validated);
+    Task::create([
+        'user_id' => auth()->id(),
+        'description' => $validated['description'],
+        'due_date' => $validated['due_date'],
+        'priority' => $validated['priority'],
+    ]);
 
     return redirect('/')->with('success', 'Task created successfully.');
     }
@@ -52,7 +58,7 @@ class TasksController extends Controller
 
     public function detail($id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::where('user_id', auth()->id())->findOrFail($id);
         return view('tasks.detail', compact('task'));
     }
 
@@ -61,7 +67,7 @@ class TasksController extends Controller
 
     public function edit($id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::where('user_id', auth()->id())->findOrFail($id);
         return view('tasks.edit', compact('task'));
     }
 
@@ -75,7 +81,11 @@ class TasksController extends Controller
             'priority' => 'nullable|string|in:low,medium,high',
         ]);
 
-        $task->update($validated);
+        $task->update([
+            'description' => $validated['description'],
+            'due_date' => $validated['due_date'],
+            'priority' => $validated['priority'],
+        ]);
 
         return redirect()->route('tasks.detail', ['id' => $task->id])->with('success', 'Task updated successfully.');
     }
@@ -85,7 +95,7 @@ class TasksController extends Controller
 
     public function delete($id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::where('user_id', auth()->id())->findOrFail($id);
         $task->delete();
 
         return redirect('/')->with('success', 'Task deleted successfully.');
@@ -96,7 +106,7 @@ class TasksController extends Controller
 
     public function complete($id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::where('user_id', auth()->id())->findOrfail($id);
         $task->completed_at = now();
         $task->save();
 
@@ -108,7 +118,7 @@ class TasksController extends Controller
 
     public function setDueDate(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::where('user_id', auth()->id())->findOrfail($id);
 
         $validated = $request->validate([
             'due_date' => 'nullable|date',
@@ -126,7 +136,8 @@ class TasksController extends Controller
 
     public function completed()
     {
-        $completedTasks = Task::whereNotNull('completed_at')->get();
+        $completedTasks = Task::where('user_id', auth()->id())
+        ->whereNotNull('completed_at')->get();
         return view('tasks.completed', compact('completedTasks'));
     }
 

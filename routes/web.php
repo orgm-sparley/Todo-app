@@ -1,7 +1,19 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 ////READ////
 Route::get('/', [TasksController::class, 'index'])->name('tasks.index');
 Route::get('/tasks', [TasksController::class, 'index']);
@@ -34,3 +46,4 @@ Route::patch('/tasks/{id}/complete', [TasksController::class, 'complete'])->name
 /// SET DUE DATE ////
 Route::patch('/tasks/{id}/due-date', [TasksController::class, 'setDueDate'])->name('tasks.setDueDate');
 
+});

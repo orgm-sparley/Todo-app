@@ -9,10 +9,15 @@ class Task extends Model
 {
     use SoftDeletes;
 
+    public function user(): BelongsTo
+{
+    return $this->belongsTo(User::class);
+}
 
     public $table = 'tasks';
 
     protected $fillable = [
+        'user_id',
         'description',
         'completed_at',
         'due_date',
